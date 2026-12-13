@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTU ESP1 — Unit 11: Advertising | Flashcards, Gap-Fills & Short-Answer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-semibold border border-red-200 mb-2">
+            <span>FTU Business Studies</span>
+            <span>•</span>
+            <span>Unit 11: Advertising</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Advertising Exam Prep
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Active-recall flashcards, no-word-bank gap-fills &amp; 4–6 sentence short answers based on your 41 lecture slides.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
+          <div class="text-center">
+            <div id="stat-mastered" class="text-lg font-bold text-emerald-600">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Mastered</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-total" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Terms</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-quiz-score" class="text-lg font-bold text-indigo-600">0%</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Gap-Fill</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-5 flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
+        <button type="button" data-tab="flashcards" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">
+          Flashcards
+        </button>
+        <button type="button" data-tab="gapfills" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Gap-Fills (No Word Bank)
+        </button>
+        <button type="button" data-tab="shortanswer" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Short-Answer Questions
+        </button>
+        <button type="button" data-tab="glossary" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Key Terms List
+        </button>
+      </nav>
+    </header>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="fc-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Topic</label>
+          <select id="fc-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Topics</option>
+          </select>
+          <button type="button" id="fc-unmastered-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Unmastered Only: Off
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="fc-direction-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+            Front: Definition → Back: Term
+          </button>
+          <button type="button" id="fc-shuffle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-medium text-slate-500 px-1">
+        <span id="fc-counter">Card 1 of 1</span>
+        <span>Click card or press <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded">Space</kbd> to flip</span>
+      </div>
+
+      <div class="perspective-1000">
+        <div id="fc-card" tabindex="0" role="button" aria-label="Flip flashcard" class="preserve-3d relative w-full min-h-[280px] sm:min-h-[310px] cursor-pointer focus:outline-none">
+          <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-front-topic" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Topic</span>
+              <span id="fc-front-status" class="px-2.5 py-1 rounded-md text-xs font-semibold"></span>
+            </div>
+            <div class="my-auto py-4 text-center">
+              <div id="fc-front-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Definition / Clue</div>
+              <p id="fc-front-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed"></p>
+            </div>
+            <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+          </div>
+
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-back-topic" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-semibold">Topic</span>
+              <span class="text-xs text-slate-400">Answer</span>
+            </div>
+            <div class="my-auto py-3 text-center space-y-3">
+              <div id="fc-back-main" class="text-2xl sm:text-3xl font-bold text-amber-300 tracking-tight"></div>
+              <p id="fc-back-sub" class="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto"></p>
+              <div id="fc-back-example" class="text-xs text-slate-400 italic max-w-xl mx-auto"></div>
+            </div>
+            <div class="text-center text-xs text-slate-400">Vietnamese: <span id="fc-back-vi" class="text-slate-200 font-medium"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fc-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+        <p class="text-base font-semibold text-slate-800">All cards in this topic are marked Mastered!</p>
+        <p class="text-sm text-slate-500 mt-1">Turn off "Unmastered Only" or switch to another topic to keep practicing.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-prev-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            ← Prev
+          </button>
+          <button type="button" id="fc-next-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            Next →
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-mark-review" class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-800 hover:bg-amber-100 transition-colors">
+            Need Review
+          </button>
+          <button type="button" id="fc-mark-mastered" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
+            Got It ✓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAP-FILLS VIEW -->
+    <section id="view-gapfills" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="gf-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Set</label>
+          <select id="gf-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (33)</option>
+            <option value="exam15">Exam Simulation (15 Random)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Correct: <span id="gf-correct-count">0</span></span>
+          <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">Wrong: <span id="gf-wrong-count">0</span></span>
+          <button type="button" id="gf-reset-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span id="gf-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+          <span id="gf-progress">Question 1 of 33</span>
+        </div>
+
+        <p id="gf-sentence" class="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed"></p>
+
+        <div id="gf-hint-box" class="hidden text-sm font-mono bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-3.5 py-2"></div>
+
+        <form id="gf-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="gf-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type the exact key term (no word bank)..."
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button type="submit" id="gf-submit-btn" class="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Check
+          </button>
+          <button type="button" id="gf-hint-btn" class="px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Hint
+          </button>
+        </form>
+
+        <div id="gf-feedback" class="hidden rounded-xl p-4 text-sm space-y-1"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" id="gf-prev-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+            ← Previous
+          </button>
+          <button type="button" id="gf-next-btn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-summary" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Set Completed!</h2>
+        <p id="gf-summary-text" class="text-sm text-slate-600"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" id="gf-retry-wrong-btn" class="hidden px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition-colors">
+            Retry Wrong Answers
+          </button>
+          <button type="button" id="gf-restart-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Practice Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORT-ANSWER VIEW -->
+    <section id="view-shortanswer" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="sa-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter</label>
+          <select id="sa-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (14)</option>
+            <option value="stopcheck">Stop &amp; Check Only (8)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">Practiced: <span id="sa-practiced-count">0</span> / <span id="sa-total-count">14</span></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+          <div class="flex items-center gap-2">
+            <span id="sa-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+            <span id="sa-source-badge" class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200">Stop &amp; Check</span>
+          </div>
+          <span id="sa-progress" class="text-slate-500">Question 1 of 14</span>
+        </div>
+
+        <div>
+          <h2 id="sa-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+          <p class="text-xs text-slate-500 mt-1.5">FTU Exam Target: Write <strong>4–6 clear sentences</strong> using accurate Unit 11 key terms.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+            <label for="sa-textarea">Your Answer</label>
+            <span id="sa-length-counter">0 sentences • 0 words</span>
+          </div>
+          <textarea
+            id="sa-textarea"
+            rows="6"
+            placeholder="Write your 4–6 sentence answer here before checking feedback and the model answer..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="sa-submit-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+              Check &amp; Get Revision Tips
+            </button>
+            <button type="button" id="sa-clear-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+              Clear
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="sa-prev-btn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+              ← Prev
+            </button>
+            <button type="button" id="sa-next-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-feedback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Revision Feedback</h3>
+            <span id="sa-score-badge" class="px-2.5 py-1 rounded-md text-xs font-bold"></span>
+          </div>
+          <p id="sa-length-feedback" class="text-sm text-slate-700"></p>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Key Concepts Coverage</div>
+            <div id="sa-concepts-list" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="sa-revision-tip" class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3"></div>
+          <div class="pt-1">
+            <button type="button" id="sa-show-model-btn" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+              Show Model Answer (4–6 sentences)
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-model-box" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-900 uppercase tracking-wider">Suggested Model Answer</h3>
+            <span id="sa-model-meta" class="text-xs font-semibold text-emerald-700"></span>
+          </div>
+          <p id="sa-model-text" class="text-sm sm:text-base text-emerald-950 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY VIEW -->
+    <section id="view-glossary" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <input
+          id="gl-search"
+          type="search"
+          placeholder="Search key terms or definitions..."
+          class="flex-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <select id="gl-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Topics</option>
+        </select>
+      </div>
+      <div id="gl-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <script>
+    const TERMS = [
+      // Part 1: Basics & Promotion Mix
+      { id: 'u11-advertising', topic: 'Basics & Promotion Mix', term: 'advertising', def: 'A PAID, non-personal form of persuasive communication from an identified sponsor using mass or digital media to promote a product, service, brand or idea to a target audience.', example: 'A paid TikTok video slot, a billboard, or a TV spot.', vi: 'Quảng cáo' },
+      { id: 'u11-campaign', topic: 'Basics & Promotion Mix', term: 'campaign', def: 'A time-limited set of ads built around one central idea, with a start and an end date.', example: 'A six-week Tết advertising campaign.', vi: 'Chiến dịch quảng cáo' },
+      { id: 'u11-target-audience', topic: 'Basics & Promotion Mix', term: 'target audience', def: 'The specific group of people an advertisement is designed to reach.', example: 'University students aged 18–24.', vi: 'Đối tượng mục tiêu' },
+      { id: 'u11-brand-awareness', topic: 'Basics & Promotion Mix', term: 'brand awareness', def: 'How well people recognise and remember a brand.', example: 'Launch ads build brand awareness for a newcomer.', vi: 'Độ nhận biết thương hiệu' },
+      { id: 'u11-usp', topic: 'Basics & Promotion Mix', term: 'unique selling proposition', def: 'Also called USP; the one clear benefit that sets a product apart from its rivals.', example: '30-minute delivery guarantee.', vi: 'Điểm bán hàng độc nhất (USP)' },
+      { id: 'u11-product-positioning', topic: 'Basics & Promotion Mix', term: 'product positioning', def: 'The place a product takes in customers’ minds versus rivals.', example: 'Positioning a brand as "affordable premium".', vi: 'Định vị sản phẩm' },
+      { id: 'u11-psa', topic: 'Basics & Promotion Mix', term: 'public service announcement', def: 'Also called PSA; a non-commercial ad that aims to change public behaviour for social or political goals.', example: 'A campaign urging drivers not to drink and drive.', vi: 'Thông điệp công ích (PSA)' },
+      { id: 'u11-aida', topic: 'Basics & Promotion Mix', term: 'AIDA model', def: 'A step-by-step model showing how ads move people from Attention → Interest → Desire → Action.', example: 'Noticing a sneaker ad, wanting it, and clicking to buy.', vi: 'Mô hình AIDA' },
+      { id: 'u11-imc', topic: 'Basics & Promotion Mix', term: 'integrated marketing communications', def: 'Also called IMC; using several promotion tools (advertising, PR, sales promotion, personal selling, direct/digital) with ONE consistent message so each reinforces the others.', example: 'Aligning TV ads, PR events, and Zalo OA messages around one theme.', vi: 'Truyền thông marketing tích hợp (IMC)' },
+      { id: 'u11-pr', topic: 'Basics & Promotion Mix', term: 'public relations', def: 'Earning favourable coverage and goodwill (e.g., press releases, CSR events) with high credibility and low media cost.', example: 'A newspaper writing an unpaid review praising a café.', vi: 'Quan hệ công chúng (PR)' },
+      { id: 'u11-sales-promotion', topic: 'Basics & Promotion Mix', term: 'sales promotion', def: 'Short-term incentives (e.g., redeemable coupons, free samples) designed to trigger immediate purchase.', example: 'A 20% discount voucher valid this weekend.', vi: 'Khuyến mãi' },
+      { id: 'u11-personal-selling', topic: 'Basics & Promotion Mix', term: 'personal selling', def: 'Face-to-face or one-to-one selling that answers questions and builds relationships.', example: 'A showroom adviser or B2B sales representative.', vi: 'Bán hàng cá nhân' },
+
+      // Part 2: Objectives & 5 Ms
+      { id: 'u11-informative', topic: 'Objectives & 5 Ms', term: 'informative advertising', def: 'Advertising using a factual, rational tone to explain what a new or complex product is, what it does, and why it matters (best in Introduction).', example: 'Apple’s 2007 iPhone launch ad explaining the touchscreen.', vi: 'Quảng cáo cung cấp thông tin' },
+      { id: 'u11-persuasive', topic: 'Objectives & 5 Ms', term: 'persuasive advertising', def: 'Advertising that builds a favourable attitude and preference for a brand through emotion, identity, and a clear CTA (best in Growth/competitive markets).', example: 'Nike’s "Just Do It" or Coca-Cola’s "Share a Coke".', vi: 'Quảng cáo thuyết phục' },
+      { id: 'u11-reminder', topic: 'Objectives & 5 Ms', term: 'reminder advertising', def: 'Advertising that keeps a well-known brand top-of-mind to trigger repeat purchases without giving new information (best in Maturity).', example: 'McDonald’s "I’m lovin’ it" or "Follow the Arches".', vi: 'Quảng cáo nhắc nhớ' },
+      { id: 'u11-5ms', topic: 'Objectives & 5 Ms', term: '5 Ms', def: 'The five core decisions in campaign planning: Mission, Money, Message, Media, and Measurement.', example: 'Setting objectives (Mission), budget (Money), USP/CTA (Message), channels (Media), and ROI (Measurement).', vi: 'Mô hình 5M lập kế hoạch chiến dịch' },
+      { id: 'u11-rational-appeal', topic: 'Objectives & 5 Ms', term: 'rational appeal', def: 'A message appeal built on facts, price, performance, or rational comparison.', example: 'Miller Lite comparing 96 vs 110 calories.', vi: 'Thu hút lý trí' },
+      { id: 'u11-emotional-appeal', topic: 'Objectives & 5 Ms', term: 'emotional appeal', def: 'A message appeal built on happiness, pride, fear, nostalgia, humour, or belonging.', example: 'Coca-Cola selling family togetherness at Tết.', vi: 'Thu hút cảm xúc' },
+      { id: 'u11-credibility-appeal', topic: 'Objectives & 5 Ms', term: 'credibility appeal', def: 'A message appeal using proof from endorsements, expert opinion, or verified customer reviews.', example: 'Displaying verified 4.9-star ratings on Shopee.', vi: 'Thu hút bằng độ tin cậy' },
+      { id: 'u11-cta', topic: 'Objectives & 5 Ms', term: 'call to action', def: 'Also called CTA; a specific instruction telling the audience what to do next.', example: '"Order today", "Scan the QR", or "Book a free trial".', vi: 'Lời kêu gọi hành động (CTA)' },
+      { id: 'u11-affordable', topic: 'Objectives & 5 Ms', term: 'affordable method', def: 'Setting the advertising budget by spending only what the company can spare (simple, low risk, but ignores goals).', example: 'Allocating leftover cash after fixed expenses.', vi: 'Phương pháp theo khả năng chi trả' },
+      { id: 'u11-pct-sales', topic: 'Objectives & 5 Ms', term: 'percentage-of-sales method', def: 'Setting the ad budget as a fixed % of past or forecast sales (easy to plan, but treats sales as the cause of ads).', example: 'Spending 5% of last year’s revenue on ads.', vi: 'Phương pháp theo tỷ lệ doanh thu' },
+      { id: 'u11-comp-parity', topic: 'Objectives & 5 Ms', term: 'competitive-parity method', def: 'Setting the advertising budget by matching what competitors spend (avoids being outspent, but ignores own goals).', example: 'Matching Rival X’s media spending.', vi: 'Phương pháp cân bằng cạnh tranh' },
+      { id: 'u11-obj-task', topic: 'Objectives & 5 Ms', term: 'objective-and-task method', def: 'The most logical budget method: set specific objectives, list the required tasks, and estimate their costs.', example: 'Costing video production + TikTok reach needed for 10,000 sign-ups.', vi: 'Phương pháp mục tiêu và nhiệm vụ' },
+      { id: 'u11-agency', topic: 'Objectives & 5 Ms', term: 'advertising agency', def: 'A company that designs, produces, and places ads for clients.', example: 'Hiring an agency to run a Tết campaign.', vi: 'Công ty quảng cáo (Agency)' },
+      { id: 'u11-brief', topic: 'Objectives & 5 Ms', term: 'brief', def: 'The client’s document outlining campaign objectives, target audience, and budget for the agency.', example: 'The agency asked for a clearer brief before pitching.', vi: 'Bản yêu cầu (Brief)' },
+      { id: 'u11-medium', topic: 'Objectives & 5 Ms', term: 'medium', def: 'The channel that delivers an ad, such as TV, radio, print, or online (plural: media).', example: 'Choosing TikTok as the primary medium for Gen Z.', vi: 'Phương tiện truyền thông' },
+      { id: 'u11-purchasing-cycle', topic: 'Objectives & 5 Ms', term: 'purchasing cycle', def: 'The average time between a customer’s repeat purchases.', example: 'Coffee has a short purchasing cycle.', vi: 'Chu kỳ mua hàng' },
+
+      // Part 3: Media, AI & Measurement
+      { id: 'u11-paid-media', topic: 'Media, AI & Metrics', term: 'paid media', def: 'Channels where you pay for placement (TV, search/social ads, sponsored creators, billboards); fast and controllable, but stops when money stops.', example: 'Paying for TikTok Sponsored slots.', vi: 'Truyền thông trả phí' },
+      { id: 'u11-owned-media', topic: 'Media, AI & Metrics', term: 'owned media', def: 'Channels the brand controls directly (website, app, fan page, email list, Zalo OA); cheap to run and lasting, but slow to grow.', example: 'Posting unpaid health tips on your own Facebook page.', vi: 'Truyền thông sở hữu' },
+      { id: 'u11-earned-media', topic: 'Media, AI & Metrics', term: 'earned media', def: 'Attention you do not pay for (press coverage, shares, reviews, word-of-mouth); the most credible, but you cannot control it.', example: 'A journalist praising a café for free.', vi: 'Truyền thông tự có / lan truyền' },
+      { id: 'u11-impression', topic: 'Media, AI & Metrics', term: 'impression', def: 'One display of an ad to a viewer (one person can count multiple times); measures total exposure volume.', example: 'The campaign generated 1,000,000 impressions.', vi: 'Lượt hiển thị' },
+      { id: 'u11-reach', topic: 'Media, AI & Metrics', term: 'reach', def: 'The number of different (unique) people who see an ad at least once.', example: 'The ad reached 250,000 unique users.', vi: 'Phạm vi tiếp cận' },
+      { id: 'u11-cpm', topic: 'Media, AI & Metrics', term: 'CPM', def: 'Cost per thousand impressions (spend ÷ impressions × 1,000), measuring the cost of 1,000 exposures.', example: 'VND 30m ÷ 1,000,000 × 1,000 = VND 30,000.', vi: 'Chi phí cho 1.000 lượt hiển thị' },
+      { id: 'u11-ctr', topic: 'Media, AI & Metrics', term: 'click-through rate', def: 'Also called CTR; the percentage of viewers who click an ad (clicks ÷ impressions), showing if the ad is attractive.', example: '20,000 clicks ÷ 1,000,000 impressions = 2% CTR.', vi: 'Tỷ lệ nhấp (CTR)' },
+      { id: 'u11-cpc', topic: 'Media, AI & Metrics', term: 'cost per click', def: 'Also called CPC; the cost of one visit/click (spend ÷ clicks).', example: 'VND 30m ÷ 20,000 clicks = VND 1,500.', vi: 'Chi phí mỗi lượt nhấp (CPC)' },
+      { id: 'u11-conversion-rate', topic: 'Media, AI & Metrics', term: 'conversion rate', def: 'Orders divided by clicks, showing whether the landing page converts visitors into buyers.', example: '400 orders ÷ 20,000 clicks = 2%.', vi: 'Tỷ lệ chuyển đổi' },
+      { id: 'u11-cpa', topic: 'Media, AI & Metrics', term: 'CPA', def: 'Cost per acquisition (spend ÷ orders), measuring the cost of winning one customer/order.', example: 'VND 30m ÷ 400 orders = VND 75,000.', vi: 'Chi phí cho một đơn hàng/khách hàng' },
+      { id: 'u11-roas', topic: 'Media, AI & Metrics', term: 'return on ad spend', def: 'Also called ROAS; revenue earned per unit of money spent on ads (revenue ÷ ad spend).', example: 'VND 90m revenue ÷ VND 30m spend = 3.0 (3×).', vi: 'Doanh thu trên chi phí QC (ROAS)' },
+      { id: 'u11-ad-blindness', topic: 'Media, AI & Metrics', term: 'ad blindness', def: 'When people ignore or tune out ads because they see too many every day.', example: 'Web banners suffering from low CTR due to ad blindness.', vi: 'Mù quảng cáo' },
+      { id: 'u11-influencer', topic: 'Media, AI & Metrics', term: 'influencer', def: 'A KOL or KOC whose posts shape followers’ buying decisions.', example: 'Ten KOCs reviewing a skincare serum.', vi: 'Người ảnh hưởng (KOL/KOC)' },
+      { id: 'u11-hitl', topic: 'Media, AI & Metrics', term: 'human-in-the-loop', def: 'The rule for AI in advertising: AI drafts variants, then a human checks facts, tone, and legality before publishing.', example: 'Reviewing AI ad copy to avoid copyright or false claims.', vi: 'Con người kiểm soát trong vòng lặp' },
+
+      // Part 4 & 5: Modern Tactics & Strategy
+      { id: 'u11-product-placement', topic: 'Modern Tactics & Strategy', term: 'product placement', def: 'Paying for a brand to appear naturally inside a film or TV show.', example: 'James Bond driving a BMW Z3.', vi: 'Quảng cáo lồng ghép sản phẩm' },
+      { id: 'u11-comparative-ad', topic: 'Modern Tactics & Strategy', term: 'comparative advertising', def: 'Advertising that directly compares your brand with a named rival; legal in the US if provable, but restricted in Vietnam.', example: 'Saying "30% less salt than Brand B" with Brand B’s packet.', vi: 'Quảng cáo so sánh' },
+      { id: 'u11-wom', topic: 'Modern Tactics & Strategy', term: 'word-of-mouth advertising', def: 'Free promotion when satisfied customers recommend a product to others; the most credible source.', example: 'A friend recommending a bubble tea shop in a group chat.', vi: 'Quảng cáo truyền miệng' },
+      { id: 'u11-viral-marketing', topic: 'Modern Tactics & Strategy', term: 'viral marketing', def: 'Online content so shareable that users forward and spread it for you.', example: 'The 2014 ALS Ice Bucket Challenge.', vi: 'Tiếp thị lan truyền' },
+      { id: 'u11-native-ad', topic: 'Modern Tactics & Strategy', term: 'native advertising', def: 'Paid or sponsored content that matches the platform’s style and must be labelled as advertising.', example: 'An influencer unboxing post tagged "#ad".', vi: 'Quảng cáo tự nhiên / nội dung tài trợ' },
+      { id: 'u11-livestream', topic: 'Modern Tactics & Strategy', term: 'live-stream commerce', def: 'Hosts selling products live with vouchers and real-time Q&A.', example: 'Selling on TikTok Shop or Shopee Live.', vi: 'Thương mại livestream' },
+      { id: 'u11-retail-media', topic: 'Modern Tactics & Strategy', term: 'retail media', def: 'Sponsored listings inside shopping apps that link ads directly to sales data.', example: 'Sponsored product ads on Amazon or Shopee.', vi: 'Quảng cáo trên nền tảng bán lẻ' },
+      { id: 'u11-free-sample', topic: 'Modern Tactics & Strategy', term: 'free sample', def: 'A small amount of a product given free for customers to try.', example: 'Free samples of cold brew coffee.', vi: 'Hàng mẫu miễn phí' },
+      { id: 'u11-coupon', topic: 'Modern Tactics & Strategy', term: 'redeemable coupon', def: 'A certificate giving a price reduction on a product.', example: 'Using a voucher code at checkout.', vi: 'Phiếu giảm giá' },
+      { id: 'u11-pos', topic: 'Modern Tactics & Strategy', term: 'point-of-sale advertising', def: 'Also called POS; advertising placed right where the product is sold to boost impulse buys.', example: 'Checkout counter displays at a supermarket.', vi: 'Quảng cáo tại điểm bán (POS)' }
+    ];
+
+    const GAP_FILLS = [
+      { topic: 'Basics & Promotion Mix', sentence: '________ is a paid, non-personal form of persuasive communication from an identified sponsor using mass or digital media.', answers: ['advertising'] },
+      { topic: 'Basics & Promotion Mix', sentence: 'The ________ sets a product apart from its rivals as the one clear benefit customers remember.', answers: ['unique selling proposition', 'usp'] },
+      { topic: 'Basics & Promotion Mix', sentence: 'A ________ is a non-commercial ad aimed at changing public behaviour, such as urging drivers not to drink and drive.', answers: ['public service announcement', 'psa'] },
+      { topic: 'Basics & Promotion Mix', sentence: 'The ________ describes how ads move audiences step by step through Attention, Interest, Desire, and Action.', answers: ['aida model', 'aida'] },
+      { topic: 'Basics & Promotion Mix', sentence: '________ means using several promotion tools with one consistent message so each reinforces the others.', answers: ['imc', 'integrated marketing communications'] },
+      { topic: 'Basics & Promotion Mix', sentence: 'Earning favourable coverage and goodwill without paying for media space—like a press tour article—is called ________.', answers: ['public relations', 'pr'] },
+      { topic: 'Basics & Promotion Mix', sentence: 'A ________ is a time-limited set of ads built around one central idea, with a clear start and end date.', answers: ['campaign'] },
+      { topic: 'Objectives & 5 Ms', sentence: '________ advertising uses a factual, rational tone to explain what a new or complex product is and why it matters.', answers: ['informative', 'informative advertising'] },
+      { topic: 'Objectives & 5 Ms', sentence: '________ advertising builds brand preference through emotion, identity, and a clear call to action, especially in the growth stage.', answers: ['persuasive', 'persuasive advertising'] },
+      { topic: 'Objectives & 5 Ms', sentence: '________ advertising keeps a well-known brand top-of-mind in maturity to trigger repeat purchases without giving new facts.', answers: ['reminder', 'reminder advertising'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'Campaign planning follows the ________: Mission, Money, Message, Media, and Measurement.', answers: ['5 ms', 'five ms', '5ms'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'Comparing Miller Lite’s 96 calories against Bud Light’s 110 calories is an example of a ________ appeal.', answers: ['rational', 'rational appeal'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'Showing verified Shopee star ratings or expert endorsements in an ad is an example of a ________ appeal.', answers: ['credibility', 'credibility appeal'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'A specific instruction telling the audience what to do next—such as "Scan the QR"—is a ________.', answers: ['call to action', 'cta'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'The ________ budget method has the best logic because money follows set objectives and listed tasks.', answers: ['objective-and-task', 'objective and task', 'objective-and-task method'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'Setting an ad budget simply by matching what rivals spend is known as the ________ method.', answers: ['competitive-parity', 'competitive parity', 'competitive-parity method'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'The client’s document outlining campaign objectives, target audience, and budget for an agency is called a ________.', answers: ['brief'] },
+      { topic: 'Objectives & 5 Ms', sentence: 'The average time between a customer’s repeat purchases is the ________.', answers: ['purchasing cycle'] },
+      { topic: 'Media, AI & Metrics', sentence: 'Channels that a brand controls directly—such as its website, email list, or Zalo OA—are called ________.', answers: ['owned media'] },
+      { topic: 'Media, AI & Metrics', sentence: 'Press coverage, shares, and unpaid reviews that you cannot control are examples of ________.', answers: ['earned media'] },
+      { topic: 'Media, AI & Metrics', sentence: '________ counts total ad displays (one person can count many times), whereas reach counts unique people who see the ad at least once.', answers: ['impressions'] },
+      { topic: 'Media, AI & Metrics', sentence: 'The percentage of viewers who click an ad (clicks divided by impressions) is the ________.', answers: ['ctr', 'click-through rate'] },
+      { topic: 'Media, AI & Metrics', sentence: 'Total ad spend divided by total clicks gives the ________, which measures the cost of one visit.', answers: ['cpc', 'cost per click'] },
+      { topic: 'Media, AI & Metrics', sentence: 'Revenue earned divided by ad spend gives the ________, showing revenue earned per unit spent on ads.', answers: ['roas', 'return on ad spend'] },
+      { topic: 'Media, AI & Metrics', sentence: 'When people ignore banner ads because they see too many every day, this is called ________.', answers: ['ad blindness'] },
+      { topic: 'Media, AI & Metrics', sentence: 'When using AI in advertising, the ________ rule requires a person to check facts, tone, and legality before publishing.', answers: ['human-in-the-loop', 'human in the loop'] },
+      { topic: 'Modern Tactics & Strategy', sentence: 'Paying for a brand—like James Bond’s BMW Z3—to appear inside a film or TV show is called ________.', answers: ['product placement'] },
+      { topic: 'Modern Tactics & Strategy', sentence: '________ directly compares your brand with a named rival; it is restricted under Vietnam’s Advertising Law.', answers: ['comparative advertising'] },
+      { topic: 'Modern Tactics & Strategy', sentence: '________ is free promotion when satisfied customers recommend a product, making it the most credible source.', answers: ['word-of-mouth', 'word-of-mouth advertising', 'word of mouth'] },
+      { topic: 'Modern Tactics & Strategy', sentence: 'Online content so shareable that users spread it themselves—like the ALS Ice Bucket Challenge—is ________.', answers: ['viral marketing'] },
+      { topic: 'Modern Tactics & Strategy', sentence: 'Paid content that matches a platform’s natural style and must be labelled "#ad" is ________.', answers: ['native advertising', 'sponsored content', 'native'] },
+      { topic: 'Modern Tactics & Strategy', sentence: 'Sponsored product listings inside shopping apps like Amazon or Shopee are known as ________.', answers: ['retail media'] },
+      { topic: 'Modern Tactics & Strategy', sentence: 'Advertising placed right at the checkout counter where the product is sold is called ________ advertising.', answers: ['point-of-sale', 'pos', 'point of sale'] }
+    ];
+
+    const SHORT_ANSWERS = [
+      {
+        id: 'u11-sa-1',
+        topic: 'Basics & Promotion Mix',
+        source: 'Stop & Check – Part 1 (Q1)',
+        isStopCheck: true,
+        question: 'A pharmacy chain posts a free health tip on its own Facebook page. A newspaper then writes (unpaid) that the chain is "the best in Hanoi". Which of these is advertising? Explain.',
+        concepts: [
+          { label: 'Neither is strictly advertising', keywords: ['neither', 'not advertising', 'no'] },
+          { label: 'Facebook post = owned media (unpaid)', keywords: ['owned media', 'unpaid', 'own'] },
+          { label: 'Newspaper article = earned media / PR (uncontrolled)', keywords: ['earned media', 'pr', 'public relations', 'control'] },
+          { label: 'Becomes ad only if paid (boosted / sponsored)', keywords: ['pay', 'paid', 'boost', 'sponsor'] }
+        ],
+        model: 'Strictly speaking, neither of these examples qualifies as advertising because neither involves paying for media placement. The pharmacy chain’s free health tip on its own Facebook page is an example of owned media, which the brand controls without paying for ad space. Meanwhile, the unpaid newspaper article praising the chain is earned media (or public relations), as the company neither paid for the coverage nor controlled what the journalist wrote. According to the four-feature test, these communications would only become advertising if the pharmacy paid to boost the Facebook post or bought a sponsored article.'
+      },
+      {
+        id: 'u11-sa-2',
+        topic: 'Basics & Promotion Mix',
+        source: 'Stop & Check – Part 1 (Q2)',
+        isStopCheck: true,
+        question: 'A company cuts its price by 10% and opens a new store in Da Nang. Which of the Ps are involved, and is this advertising?',
+        concepts: [
+          { label: 'Price (10% cut) & Place (new store)', keywords: ['price', 'place'] },
+          { label: 'Neither is advertising', keywords: ['neither', 'not advertising'] },
+          { label: 'Advertising sits inside Promotion (4th P)', keywords: ['promotion', 'tool'] },
+          { label: 'Banner announcing the cut would be advertising', keywords: ['banner', 'announc', 'paid'] }
+        ],
+        model: 'The two marketing mix elements involved here are Price (cutting the price by 10%) and Place (opening a new distribution store in Da Nang). Neither of these actions is advertising on its own. Marketing is the broader strategic game plan covering all 4Ps, whereas advertising is only one paid communication tool inside Promotion—the fourth P. However, if the company pays for a "10% off" banner or social media ad to announce the price cut and store opening, that announcement would be advertising.'
+      },
+      {
+        id: 'u11-sa-3',
+        topic: 'Objectives & 5 Ms',
+        source: 'Stop & Check – Part 2 (Q1)',
+        isStopCheck: true,
+        question: 'VinFast sells the VF 8 and VF 9 in the US and is still opening dealerships. Which of the three objectives (Inform, Persuade, Remind) should dominate its campaign? Why?',
+        concepts: [
+          { label: 'Inform / Informative advertising', keywords: ['inform'] },
+          { label: 'Newcomer / low brand awareness in US', keywords: ['newcomer', 'new', 'awareness', 'not yet know'] },
+          { label: 'Explain factual details (range, charging, warranty)', keywords: ['fact', 'detail', 'charging', 'warranty', 'range'] },
+          { label: 'Persuasion & reminder come later', keywords: ['later', 'persuad', 'remind'] }
+        ],
+        model: 'An Inform objective should dominate VinFast’s US campaign. Because VinFast is a newcomer in the American market, most potential buyers are not yet familiar with the brand, the VF 8 and VF 9 models, or its dealer network. At this introduction stage, the campaign must build brand awareness and educate consumers with factual, rational information about vehicle range, charging options, and warranty terms. Persuasive and reminder advertising will only become effective later once buyers understand what the product is and why it matters.'
+      },
+      {
+        id: 'u11-sa-4',
+        topic: 'Objectives & 5 Ms',
+        source: 'Stop & Check – Part 2 (Q2)',
+        isStopCheck: true,
+        question: 'A Tết ad from Coca-Cola shows families reuniting and never mentions ingredients or price. Which objective is it, and why does it suit a mature brand?',
+        concepts: [
+          { label: 'Remind / Reminder advertising', keywords: ['remind'] },
+          { label: 'Emotional appeal (togetherness)', keywords: ['emotion', 'togetherness', 'family', 'reunit'] },
+          { label: 'Mature brand already widely known', keywords: ['mature', 'already know', 'well-known', 'awareness'] },
+          { label: 'Stay top-of-mind at key buying moment', keywords: ['top-of-mind', 'top of mind', 'repeat', 'buying'] }
+        ],
+        model: 'This campaign uses Reminder advertising paired with a strong emotional appeal. Because Coca-Cola is a mature, globally recognized brand, consumers already know its ingredients, taste, and price, so giving new product facts is unnecessary. Instead, the ad keeps the brand top-of-mind by linking Coca-Cola to family togetherness and happiness during a peak seasonal buying moment. This light, emotional connection effectively triggers repeat purchases without having to educate the audience.'
+      },
+      {
+        id: 'u11-sa-5',
+        topic: 'Modern Tactics & Strategy',
+        source: 'Stop & Check – Part 4 (Q1)',
+        isStopCheck: true,
+        question: 'An ad says "Our noodles have 30% less salt than Brand B" and shows Brand B’s packet. Is this comparative advertising? What is the risk in Vietnam, and what safer claim could the brand make?',
+        concepts: [
+          { label: 'Yes, comparative advertising', keywords: ['yes', 'comparative'] },
+          { label: 'Restricted in Vietnam (2012 Advertising Law / Art. 8)', keywords: ['vietnam', 'restrict', 'law', 'illegal', 'risk'] },
+          { label: 'Safer: compare with own previous recipe', keywords: ['own', 'previous', 'earlier', 'recipe'] },
+          { label: 'Keep provable evidence on file', keywords: ['provable', 'evidence', 'proof'] }
+        ],
+        model: 'Yes, this is a clear example of comparative advertising because it directly compares the product with a named competitor and displays Brand B’s packaging. In Vietnam, however, direct comparison of quality or attributes with a named same-kind product is restricted under Article 8 of the 2012 Advertising Law, creating serious legal risk. To stay compliant, the brand should make a safer, self-referential claim such as "30% less salt than our previous recipe". It should also keep verified laboratory evidence on file to ensure the claim remains provable.'
+      },
+      {
+        id: 'u11-sa-6',
+        topic: 'Modern Tactics & Strategy',
+        source: 'Stop & Check – Part 4 (Q2)',
+        isStopCheck: true,
+        question: 'Why is word-of-mouth called the most credible form of advertising, and how can a company encourage it without losing honesty?',
+        concepts: [
+          { label: 'No commercial motive / unpaid peer recommendation', keywords: ['motive', 'unpaid', 'friend', 'independent', 'credible'] },
+          { label: 'Encourage via good service / referral rewards / easy sharing', keywords: ['service', 'referral', 'reward', 'share', 'quality'] },
+          { label: 'Never fake reviews or hide paid endorsements', keywords: ['fake', 'hide', 'paid', 'disclos', 'honest'] }
+        ],
+        model: 'Word-of-mouth is considered the most credible form of promotion because it comes from satisfied customers or friends who have no commercial motive to exaggerate. A company can ethically encourage word-of-mouth by delivering consistently great product quality and customer service, making content easy to share, and offering transparent referral codes or rewards. However, to preserve honesty and trust, the business must never pay for fake reviews or disguise sponsored influencer posts as organic recommendations.'
+      },
+      {
+        id: 'u11-sa-7',
+        topic: 'Media, AI & Metrics',
+        source: 'Stop & Check – Part 6 (Q1)',
+        isStopCheck: true,
+        question: 'An older textbook says people "pay for Netflix or YouTube Premium to avoid advertising". Is that still the whole story in 2026?',
+        concepts: [
+          { label: 'No, not the whole story', keywords: ['no', 'not the whole'] },
+          { label: 'Ad-supported tiers draw huge audiences (Netflix 250M+)', keywords: ['ad-supported', 'ad tier', '250', 'audience'] },
+          { label: 'Attracts large share of new sign-ups', keywords: ['sign-up', 'signup', 'new', 'lower price'] },
+          { label: 'Combines TV storytelling with digital targeting', keywords: ['targeting', 'digital', 'storytelling', 'connected tv'] }
+        ],
+        model: 'No, that statement no longer reflects the full reality in 2026. While many viewers still pay extra for ad-free plans, lower-priced ad-supported tiers have attracted massive audiences—for example, Netflix’s ad tier reached over 250 million monthly active viewers by May 2026 and captures a large share of new sign-ups. As a result, connected TV and streaming platforms have become major advertising channels. For marketers, they offer a powerful combination of TV-style video storytelling and precise digital targeting.'
+      },
+      {
+        id: 'u11-sa-8',
+        topic: 'Modern Tactics & Strategy',
+        source: 'Stop & Check – Part 6 (Q2)',
+        isStopCheck: true,
+        question: 'Give two reasons why a company might see no sales increase after an expensive TV campaign.',
+        concepts: [
+          { label: 'Other 4P factors failed (product quality, price, distribution)', keywords: ['quality', 'price', 'distribution', 'product'] },
+          { label: 'Clutter / ad blindness / wrong target audience', keywords: ['clutter', 'blindness', 'wrong', 'audience'] },
+          { label: 'Traditional TV is hard to measure / uncertain ROI', keywords: ['measure', 'roi', 'unclear', 'track'] }
+        ],
+        model: 'First, advertising cannot fix weaknesses in the other elements of the marketing mix—if the product quality disappoints, the price is uncompetitive, or distribution is poor, sales will not grow. Second, the TV ad itself may have failed to break through media clutter or may have reached the wrong target audience, since TV targeting is broad. Additionally, because traditional TV makes direct sales attribution hard to measure, the company often struggles to isolate why the expensive campaign failed to lift revenue.'
+      },
+      {
+        id: 'u11-sa-9',
+        topic: 'Basics & Promotion Mix',
+        source: 'Unit 11 Coverage (Slide 8 & 10)',
+        isStopCheck: false,
+        question: 'Distinguish between marketing and advertising in terms of scope, role, and time.',
+        concepts: [
+          { label: 'Scope: marketing = 4Ps/7Ps; advertising = one tool in Promotion', keywords: ['scope', '4ps', 'promotion', 'tool'] },
+          { label: 'Role: marketing = strategic game plan; advertising = tactical loudspeaker', keywords: ['strategic', 'tactical', 'game plan', 'loudspeaker'] },
+          { label: 'Time: marketing = continuous across PLC; ad campaigns = time-limited', keywords: ['continuous', 'start', 'end', 'time-limited', 'life cycle'] }
+        ],
+        model: 'Marketing and advertising differ clearly in scope, role, and time horizon. In terms of scope, marketing is the entire game plan covering Product, Price, Place, and Promotion, whereas advertising is just one paid communication tool inside Promotion. In terms of role, marketing is strategic—deciding who to serve and what value to deliver—while advertising is tactical, acting as the loudspeaker that delivers the message. Finally, marketing is a continuous process across the product life cycle, whereas advertising campaigns have a specific start and end date.'
+      },
+      {
+        id: 'u11-sa-10',
+        topic: 'Objectives & 5 Ms',
+        source: 'Unit 11 Coverage (Slide 28 & 30)',
+        isStopCheck: false,
+        question: 'Explain the 5 Ms of campaign planning and why the objective-and-task method is considered the most logical way to set an ad budget.',
+        concepts: [
+          { label: '5 Ms: Mission, Money, Message, Media, Measurement', keywords: ['mission', 'money', 'message', 'media', 'measurement'] },
+          { label: 'Objective-and-task: set goals, list tasks, cost them', keywords: ['objective', 'task', 'cost'] },
+          { label: 'Logical because money follows goals (vs percentage-of-sales)', keywords: ['follow', 'goal', 'logic', 'backwards'] }
+        ],
+        model: 'Planning an effective advertising campaign revolves around the 5 Ms: Mission (objectives and target audience), Money (budget), Message (USP, appeal, and CTA), Media (channels, timing, and frequency), and Measurement (evaluation via reach, CTR, or sales). Under the Money decision, the objective-and-task method requires marketers to define specific goals, list the tasks needed to achieve them, and estimate the cost of each task. It is the most logical approach because spending follows strategic goals rather than treating past sales as the cause of advertising.'
+      },
+      {
+        id: 'u11-sa-11',
+        topic: 'Media, AI & Metrics',
+        source: 'Unit 11 Coverage (Slide 37)',
+        isStopCheck: false,
+        question: 'Compare Paid, Owned, and Earned media, and explain how a business can combine all three effectively.',
+        concepts: [
+          { label: 'Paid: fast & controllable, stops when money stops', keywords: ['paid', 'fast', 'stop'] },
+          { label: 'Owned: brand-controlled, cheap/lasting, slow to grow', keywords: ['owned', 'control', 'slow'] },
+          { label: 'Earned: unpaid, most credible, cannot control', keywords: ['earned', 'credible', 'cannot control'] },
+          { label: 'Combine: Paid brings in -> Owned retains -> Earned brings friends', keywords: ['combine', 'bring', 'keep', 'retain'] }
+        ],
+        model: 'Paid media refers to channels where brands pay for placement, such as TikTok ads or billboards—it is fast and controllable, but traffic stops once spending stops. Owned media includes channels the brand controls, like a website or Zalo Official Account, which are cheap to run and lasting assets, though slow to grow on their own. Earned media—such as unpaid press coverage, shares, and word-of-mouth—is the most credible source but cannot be directly controlled. Best practice combines all three: paid ads bring new customers in, owned channels keep them engaged, and earned reviews bring their friends.'
+      },
+      {
+        id: 'u11-sa-12',
+        topic: 'Media, AI & Metrics',
+        source: 'Unit 11 Coverage (Slide 40)',
+        isStopCheck: false,
+        question: 'What are the main benefits and risks of using Artificial Intelligence (AI) in advertising, and what is the "human-in-the-loop" rule?',
+        concepts: [
+          { label: 'Benefits: fast copy/video variants, automated targeting/bidding, personalization', keywords: ['variant', 'target', 'bidding', 'personali'] },
+          { label: 'Risks: consumer scepticism, quality/copyright/AI slop, disclosure/legality', keywords: ['sceptic', 'copyright', 'slop', 'disclos', 'legal'] },
+          { label: 'Human-in-the-loop: AI drafts -> human checks facts, tone & legality', keywords: ['human', 'draft', 'check', 'fact', 'tone', 'legality'] }
+        ],
+        model: 'AI helps modern advertisers generate image, video, and copy variants in minutes, automate targeting and bidding, and personalize ads in real time. However, it carries major risks: consumers remain sceptical of AI-made ads, generic "AI slop" or wrong details can hurt brand safety and copyright, and advertisers remain legally responsible for every claim while facing transparency rules. To manage these risks, teams follow the human-in-the-loop rule: AI generates the initial drafts, then a human reviews facts, brand tone, and legal compliance before publishing and measuring results.'
+      },
+      {
+        id: 'u11-sa-13',
+        topic: 'Media, AI & Metrics',
+        source: 'Unit 11 Coverage (Slide 41)',
+        isStopCheck: false,
+        question: 'Explain what CTR, CPC, and ROAS measure in digital advertising and how they help evaluate a campaign.',
+        concepts: [
+          { label: 'CTR = clicks / impressions (ad attractiveness)', keywords: ['ctr', 'click', 'impression', 'attractive'] },
+          { label: 'CPC = spend / clicks (cost of one visit)', keywords: ['cpc', 'spend', 'visit'] },
+          { label: 'ROAS = revenue / ad spend (revenue per VND spent)', keywords: ['roas', 'revenue', 'spend'] }
+        ],
+        model: 'Digital marketers rely on specific metrics to measure campaign efficiency from exposure to profit. Click-through rate (CTR), calculated as clicks divided by impressions, shows whether the ad creative is attractive enough to make viewers click. Cost per click (CPC), calculated as ad spend divided by clicks, tells the business how much it pays for a single visit. Finally, Return on Ad Spend (ROAS), calculated as revenue divided by ad spend, measures overall financial return by showing how much revenue is earned for every unit of money spent on ads.'
+      },
+      {
+        id: 'u11-sa-14',
+        topic: 'Modern Tactics & Strategy',
+        source: 'Unit 11 Coverage (Slide 66)',
+        isStopCheck: false,
+        question: 'Explain what is meant by "Advertising is an amplifier: it makes a good product grow faster, and a bad product fail faster."',
+        concepts: [
+          { label: 'High quality + High spend = Growth engine', keywords: ['good product', 'high quality', 'growth engine', 'grow faster'] },
+          { label: 'Low quality + High spend = Fast failure', keywords: ['bad product', 'low quality', 'fast failure', 'fail faster', 'disappoint'] },
+          { label: 'Conditions for ad payoff (clear objective, matched media, honest message, measured)', keywords: ['objective', 'honest', 'measur', 'budget'] }
+        ],
+        model: 'Advertising acts as an amplifier rather than a substitute for product quality. When a company pairs a high-quality product with strong ad spend, advertising becomes a growth engine that accelerates awareness, trial, and repeat purchases. Conversely, spending heavily to promote a low-quality product leads to fast failure because more people try it, feel disappointed, and spread negative word-of-mouth sooner. For advertising to pay off, the product must deliver real value alongside a clear objective, matched media, an honest message, and proper measurement.'
+      }
+    ];
+
+    // State
+    let activeTab = 'flashcards';
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('ftu_u11_mastered') || '[]');
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (e) {}
+
+    let fcTopic = 'all';
+    let fcUnmasteredOnly = false;
+    let fcDefFirst = true;
+    let fcDeck = [...TERMS];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    let gfPool = [...GAP_FILLS];
+    let gfIndex = 0;
+    let gfCorrect = 0;
+    let gfWrong = 0;
+    let gfWrongItems = [];
+    let gfCheckedCurrent = false;
+
+    const topics = [...new Set(TERMS.map(t => t.topic))];
+
+    const fcSelect = document.getElementById('fc-topic-filter');
+    const glSelect = document.getElementById('gl-topic-filter');
+    topics.forEach(tp => {
+      const opt1 = document.createElement('option');
+      opt1.value = tp; opt1.textContent = tp;
+      fcSelect.appendChild(opt1);
+
+      const opt2 = document.createElement('option');
+      opt2.value = tp; opt2.textContent = tp;
+      glSelect.appendChild(opt2);
+    });
+
+    function saveMastered() {
+      try {
+        localStorage.setItem('ftu_u11_mastered', JSON.stringify([...masteredIds]));
+      } catch (e) {}
+    }
+
+    function updateStats() {
+      document.getElementById('stat-mastered').textContent = masteredIds.size;
+      document.getElementById('stat-total').textContent = TERMS.length;
+      const attempted = gfCorrect + gfWrong;
+      const pct = attempted > 0 ? Math.round((gfCorrect / attempted) * 100) : 0;
+      document.getElementById('stat-quiz-score').textContent = pct + '%';
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isActive = b.dataset.tab === activeTab;
+          b.className = isActive
+            ? 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white'
+            : 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        });
+        document.getElementById('view-flashcards').classList.toggle('hidden', activeTab !== 'flashcards');
+        document.getElementById('view-gapfills').classList.toggle('hidden', activeTab !== 'gapfills');
+        document.getElementById('view-shortanswer').classList.toggle('hidden', activeTab !== 'shortanswer');
+        document.getElementById('view-glossary').classList.toggle('hidden', activeTab !== 'glossary');
+      });
+    });
+
+    // Flashcard logic
+    function rebuildDeck() {
+      fcDeck = TERMS.filter(t => {
+        const topicOk = fcTopic === 'all' || t.topic === fcTopic;
+        const mastOk = !fcUnmasteredOnly || !masteredIds.has(t.id);
+        return topicOk && mastOk;
+      });
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      fcFlipped = false;
+      renderCard();
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('fc-card');
+      const emptyEl = document.getElementById('fc-empty');
+      cardEl.classList.remove('rotate-y-180');
+      fcFlipped = false;
+
+      if (fcDeck.length === 0) {
+        cardEl.parentElement.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        document.getElementById('fc-counter').textContent = '0 cards';
+        return;
+      }
+
+      cardEl.parentElement.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+
+      const item = fcDeck[fcIndex];
+      const isMastered = masteredIds.has(item.id);
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fc-front-topic').textContent = item.topic;
+      document.getElementById('fc-back-topic').textContent = item.topic;
+
+      const statusEl = document.getElementById('fc-front-status');
+      if (isMastered) {
+        statusEl.textContent = 'Mastered ✓';
+        statusEl.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        statusEl.textContent = 'To Review';
+        statusEl.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+      }
+
+      if (fcDefFirst) {
+        document.getElementById('fc-front-label').textContent = 'Definition / Clue';
+        document.getElementById('fc-front-text').textContent = item.def;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = '';
+      } else {
+        document.getElementById('fc-front-label').textContent = 'Key Term';
+        document.getElementById('fc-front-text').textContent = item.term;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = item.def;
+      }
+      document.getElementById('fc-back-example').textContent = 'Example: ' + item.example;
+      document.getElementById('fc-back-vi').textContent = item.vi;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    document.getElementById('fc-card').addEventListener('click', flipCard);
+    document.addEventListener('keydown', (e) => {
+      if (activeTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-mark-mastered').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.add(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      if (fcUnmasteredOnly) {
+        rebuildDeck();
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderCard();
+      }
+    });
+
+    document.getElementById('fc-mark-review').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.delete(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    fcSelect.addEventListener('change', (e) => {
+      fcTopic = e.target.value;
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-unmastered-toggle').addEventListener('click', (e) => {
+      fcUnmasteredOnly = !fcUnmasteredOnly;
+      e.target.textContent = `Unmastered Only: ${fcUnmasteredOnly ? 'On' : 'Off'}`;
+      e.target.className = fcUnmasteredOnly
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors';
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-direction-btn').addEventListener('click', (e) => {
+      fcDefFirst = !fcDefFirst;
+      e.target.textContent = fcDefFirst ? 'Front: Definition → Back: Term' : 'Front: Term → Back: Definition';
+      renderCard();
+    });
+
+    document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderCard();
+    });
+
+    // Gap-fill logic
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?;:'"()]/g, '');
+    }
+
+    function startGapFillSet(mode) {
+      let pool = [...GAP_FILLS];
+      if (mode === 'exam15') {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        pool = pool.slice(0, 15);
+      }
+      gfPool = pool;
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+      updateStats();
+    }
+
+    function renderGapFill() {
+      const q = gfPool[gfIndex];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-topic-badge').textContent = q.topic;
+      document.getElementById('gf-progress').textContent = `Question ${gfIndex + 1} of ${gfPool.length}`;
+      document.getElementById('gf-sentence').textContent = q.sentence;
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+
+      const input = document.getElementById('gf-input');
+      input.value = '';
+      input.disabled = false;
+      input.focus();
+
+      document.getElementById('gf-hint-box').classList.add('hidden');
+      document.getElementById('gf-feedback').classList.add('hidden');
+      document.getElementById('gf-submit-btn').disabled = false;
+      document.getElementById('gf-prev-btn').disabled = gfIndex === 0;
+      document.getElementById('gf-next-btn').textContent = gfIndex === gfPool.length - 1 ? 'Finish Set →' : 'Next Question →';
+    }
+
+    document.getElementById('gf-hint-btn').addEventListener('click', () => {
+      const primary = gfPool[gfIndex].answers[0];
+      const masked = primary.split(' ').map(w => w[0] + ' ' + '_ '.repeat(Math.max(0, w.length - 1)).trim()).join('   ');
+      const box = document.getElementById('gf-hint-box');
+      box.textContent = `Hint (${primary.split(' ').length} word${primary.split(' ').length > 1 ? 's' : ''}): ${masked}`;
+      box.classList.remove('hidden');
+    });
+
+    document.getElementById('gf-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (gfCheckedCurrent) {
+        goNextGapFill();
+        return;
+      }
+      const userVal = normalize(document.getElementById('gf-input').value);
+      if (!userVal) return;
+
+      const q = gfPool[gfIndex];
+      const isRight = q.answers.some(ans => normalize(ans) === userVal);
+      gfCheckedCurrent = true;
+      document.getElementById('gf-input').disabled = true;
+      document.getElementById('gf-submit-btn').disabled = true;
+
+      const fb = document.getElementById('gf-feedback');
+      fb.classList.remove('hidden');
+      if (isRight) {
+        gfCorrect++;
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<div class="font-bold">Correct! ✓</div><div>Accepted key term: <span class="font-semibold">${q.answers[0]}</span></div>`;
+      } else {
+        gfWrong++;
+        if (!gfWrongItems.includes(q)) gfWrongItems.push(q);
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<div class="font-bold">Not quite ✗</div><div>Exact key term: <span class="font-semibold underline">${q.answers[0]}</span></div>`;
+      }
+
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+      updateStats();
+    });
+
+    function goNextGapFill() {
+      if (gfIndex < gfPool.length - 1) {
+        gfIndex++;
+        renderGapFill();
+      } else {
+        document.getElementById('gf-card').classList.add('hidden');
+        document.getElementById('gf-summary').classList.remove('hidden');
+        const total = gfCorrect + gfWrong;
+        const pct = total > 0 ? Math.round((gfCorrect / total) * 100) : 0;
+        document.getElementById('gf-summary-text').textContent = `You answered ${gfCorrect} out of ${total} checked questions correctly (${pct}%).`;
+        document.getElementById('gf-retry-wrong-btn').classList.toggle('hidden', gfWrongItems.length === 0);
+      }
+    }
+
+    document.getElementById('gf-next-btn').addEventListener('click', goNextGapFill);
+    document.getElementById('gf-prev-btn').addEventListener('click', () => {
+      if (gfIndex > 0) {
+        gfIndex--;
+        renderGapFill();
+      }
+    });
+
+    document.getElementById('gf-topic-filter').addEventListener('change', (e) => startGapFillSet(e.target.value));
+    document.getElementById('gf-reset-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-restart-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-retry-wrong-btn').addEventListener('click', () => {
+      if (gfWrongItems.length === 0) return;
+      gfPool = [...gfWrongItems];
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+    });
+
+    // Short-Answer logic
+    let saFilter = 'all';
+    let saPool = [...SHORT_ANSWERS];
+    let saIndex = 0;
+    let saDrafts = {};
+    let saChecked = new Set();
+    try {
+      const savedSa = JSON.parse(localStorage.getItem('ftu_u11_sa_checked') || '[]');
+      if (Array.isArray(savedSa)) saChecked = new Set(savedSa);
+    } catch (e) {}
+
+    function countSentences(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/[.!?]+/).map(s => s.trim()).filter(Boolean).length;
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateSaCounter() {
+      const txt = document.getElementById('sa-textarea').value;
+      const sCount = countSentences(txt);
+      const wCount = countWords(txt);
+      document.getElementById('sa-length-counter').textContent = `${sCount} sentence${sCount === 1 ? '' : 's'} • ${wCount} word${wCount === 1 ? '' : 's'}`;
+    }
+
+    function renderShortAnswer() {
+      const item = saPool[saIndex];
+      document.getElementById('sa-topic-badge').textContent = item.topic;
+      document.getElementById('sa-source-badge').textContent = item.source;
+      document.getElementById('sa-progress').textContent = `Question ${saIndex + 1} of ${saPool.length}`;
+      document.getElementById('sa-question').textContent = item.question;
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+      document.getElementById('sa-total-count').textContent = SHORT_ANSWERS.length;
+
+      const ta = document.getElementById('sa-textarea');
+      ta.value = saDrafts[item.id] || '';
+      updateSaCounter();
+
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+      document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      document.getElementById('sa-prev-btn').disabled = saIndex === 0;
+      document.getElementById('sa-next-btn').disabled = saIndex === saPool.length - 1;
+    }
+
+    document.getElementById('sa-textarea').addEventListener('input', (e) => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = e.target.value;
+      updateSaCounter();
+    });
+
+    document.getElementById('sa-clear-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = '';
+      document.getElementById('sa-textarea').value = '';
+      updateSaCounter();
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+    });
+
+    document.getElementById('sa-submit-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const raw = document.getElementById('sa-textarea').value.trim();
+      const fbEl = document.getElementById('sa-feedback');
+      const tipEl = document.getElementById('sa-revision-tip');
+
+      if (!raw) {
+        fbEl.classList.remove('hidden');
+        document.getElementById('sa-score-badge').textContent = 'Write an answer first';
+        document.getElementById('sa-score-badge').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800';
+        document.getElementById('sa-length-feedback').textContent = 'Try drafting your own 4–6 sentence answer in the box above before checking feedback and the model answer.';
+        document.getElementById('sa-concepts-list').innerHTML = '';
+        tipEl.textContent = 'Tip: Start with a direct topic sentence answering the question, then add 2–3 supporting points using Unit 11 key terms and a brief example if relevant.';
+        return;
+      }
+
+      saChecked.add(item.id);
+      try { localStorage.setItem('ftu_u11_sa_checked', JSON.stringify([...saChecked])); } catch (e) {}
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+
+      const lower = raw.toLowerCase();
+      const sCount = countSentences(raw);
+      const wCount = countWords(raw);
+
+      let matched = 0;
+      const missingLabels = [];
+      const chipsHtml = item.concepts.map(c => {
+        const hit = c.keywords.some(kw => lower.includes(kw));
+        if (hit) matched++;
+        else missingLabels.push(c.label);
+        return hit
+          ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">✓ ${c.label}</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">✗ Missing: ${c.label}</span>`;
+      }).join('');
+
+      document.getElementById('sa-concepts-list').innerHTML = chipsHtml;
+
+      const scoreBadge = document.getElementById('sa-score-badge');
+      scoreBadge.textContent = `${matched}/${item.concepts.length} Key Ideas`;
+      scoreBadge.className = matched === item.concepts.length
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800';
+
+      let lenMsg = '';
+      if (sCount < 4) {
+        lenMsg = `Your answer currently has ${sCount} sentence(s) (${wCount} words) — shorter than the FTU 4–6 sentence target. Expand with explanation or an example from the slides.`;
+      } else if (sCount > 6) {
+        lenMsg = `Your answer has ${sCount} sentences (${wCount} words) — slightly over the 4–6 sentence target. Try tightening repetitive phrases so it stays crisp.`;
+      } else {
+        lenMsg = `Great length! Your answer has ${sCount} sentences (${wCount} words), right inside the 4–6 sentence FTU target.`;
+      }
+      document.getElementById('sa-length-feedback').textContent = lenMsg;
+
+      if (missingLabels.length > 0) {
+        tipEl.textContent = `Suggested revision: Try adding these missing idea(s) to make your answer complete — ${missingLabels.join('; ')}. Then compare with the model answer below.`;
+      } else if (sCount < 4) {
+        tipEl.textContent = 'Suggested revision: You hit the key concepts! Develop your points into 4–6 full sentences by adding a brief example or linking back to the business impact.';
+      } else {
+        tipEl.textContent = 'Strong draft! Compare your phrasing and key-term precision with the model answer below to polish your final exam response.';
+      }
+
+      fbEl.classList.remove('hidden');
+    });
+
+    document.getElementById('sa-show-model-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const box = document.getElementById('sa-model-box');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('sa-model-text').textContent = item.model;
+        const mSent = countSentences(item.model);
+        const mWords = countWords(item.model);
+        document.getElementById('sa-model-meta').textContent = `${mSent} sentences • ${mWords} words`;
+        box.classList.remove('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Hide Model Answer';
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      }
+    });
+
+    document.getElementById('sa-prev-btn').addEventListener('click', () => {
+      if (saIndex > 0) { saIndex--; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-next-btn').addEventListener('click', () => {
+      if (saIndex < saPool.length - 1) { saIndex++; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-topic-filter').addEventListener('change', (e) => {
+      saFilter = e.target.value;
+      saPool = saFilter === 'stopcheck' ? SHORT_ANSWERS.filter(q => q.isStopCheck) : [...SHORT_ANSWERS];
+      saIndex = 0;
+      renderShortAnswer();
+    });
+
+    // Glossary logic
+    function renderGlossary() {
+      const q = document.getElementById('gl-search').value.toLowerCase().trim();
+      const tp = document.getElementById('gl-topic-filter').value;
+      const listEl = document.getElementById('gl-list');
+      const filtered = TERMS.filter(t => {
+        const tpOk = tp === 'all' || t.topic === tp;
+        const qOk = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q) || t.vi.toLowerCase().includes(q);
+        return tpOk && qOk;
+      });
+      listEl.innerHTML = filtered.map(t => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">${t.term}</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t.topic}</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${t.def}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span class="italic truncate max-w-[70%]">Ex: ${t.example}</span>
+            <span class="font-medium text-indigo-700">${t.vi}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('gl-search').addEventListener('input', renderGlossary);
+    document.getElementById('gl-topic-filter').addEventListener('change', renderGlossary);
+
+    // Init
+    updateStats();
+    rebuildDeck();
+    renderGapFill();
+    renderGlossary();
+    renderShortAnswer();
+  </script>
+</body>
+</html>
